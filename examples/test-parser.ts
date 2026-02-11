@@ -10,6 +10,7 @@
  */
 
 import { parseReceiptFromImage } from "../skills/split-pay/scripts/parser.js";
+import { ReceiptItem } from "../lib/receipt-schema.js";
 import { config } from "dotenv";
 
 config();
@@ -64,7 +65,7 @@ async function main() {
     
     console.log(`\n📦 Items (${receipt.items.length}):`);
     console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-    receipt.items.forEach((item, index) => {
+    receipt.items.forEach((item: ReceiptItem, index: number) => {
       const itemTotal = item.price * item.quantity;
       const qtyText = item.quantity > 1 ? ` (x${item.quantity})` : "";
       console.log(

@@ -3,6 +3,7 @@ import { message } from "telegraf/filters";
 import { config } from "dotenv";
 import { parseReceiptFromBase64 } from "./skills/split-pay/scripts/parser.js";
 import { getAgentByUsername } from "./skills/split-pay/scripts/identity.js";
+import { ReceiptItem } from "./lib/receipt-schema.js";
 
 config();
 
@@ -131,7 +132,7 @@ bot.on(message("photo"), async (ctx) => {
     message += `📦 Items (${receipt.items.length}):\n`;
     message += `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
     
-    receipt.items.forEach((item, index) => {
+    receipt.items.forEach((item: ReceiptItem, index: number) => {
       const itemTotal = item.price * item.quantity;
       const qtyText = item.quantity > 1 ? ` (x${item.quantity})` : "";
       message += `${index + 1}. ${item.name}${qtyText}\n`;
@@ -189,7 +190,7 @@ bot.on(message("document"), async (ctx) => {
       message += `💳 Total: ${receipt.currency} ${receipt.total.toFixed(2)}\n\n`;
       message += `📦 Items (${receipt.items.length}):\n`;
       
-      receipt.items.forEach((item, index) => {
+      receipt.items.forEach((item: ReceiptItem, index: number) => {
         const itemTotal = item.price * item.quantity;
         message += `${index + 1}. ${item.name} - ${receipt.currency} ${itemTotal.toFixed(2)}\n`;
       });

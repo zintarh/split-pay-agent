@@ -1,6 +1,6 @@
 import OpenAI from "openai";
 import { readFileSync } from "fs";
-import { validateReceipt, ParsedReceipt } from "../../../lib/receipt-schema";
+import { validateReceipt, ParsedReceipt, ReceiptItem } from "../../../lib/receipt-schema.js";
 
 function getOpenAIClient(): OpenAI {
   const OPENAI_API_KEY = process.env.OPENAI_API_KEY;

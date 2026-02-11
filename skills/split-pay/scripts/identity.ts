@@ -1,6 +1,6 @@
-import { IDENTITY_REGISTRY_ABI } from "../../../lib/abi/indentityAbi";
-import { celoPublicClient } from "../../../lib/celo-client";
-import { ERC8004_IDENTITY_REGISTRY, } from "../../../lib/constants";
+import { IDENTITY_REGISTRY_ABI } from "../../../lib/abi/indentityAbi.js";
+import { celoPublicClient } from "../../../lib/celo-client.js";
+import { ERC8004_IDENTITY_REGISTRY } from "../../../lib/constants.js";
 import { Address, encodeFunctionData, getAddress } from "viem";
 
 
