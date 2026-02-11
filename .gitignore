@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment variables
+.env
+# Keep env.example for reference
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test receipts (if you add sample images)
+examples/receipts/
+*.jpg
+*.jpeg
+*.png
+!examples/receipts/.gitkeep

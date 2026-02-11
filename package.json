@@ -1,0 +1,41 @@
+{
+  "name": "split-pay",
+  "version": "0.1.0",
+  "description": "Celo Agent Skills project for split payment processing",
+  "type": "module",
+  "main": "dist/agent.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx agent.ts",
+    "start": "node dist/agent.js",
+    "create-wallet": "npx tsx lib/create-wallet.ts",
+    "test-parser": "tsx examples/test-parser.ts",
+    "test-identity": "tsx examples/test-identity.ts",
+    "test-registration": "tsx examples/test-registration.ts",
+    "setup-env": "cp env.example .env && echo '✅ Created .env file from env.example. Please edit .env and add your API keys.'"
+  },
+  "keywords": [
+    "celo",
+    "agent",
+    "skills",
+    "split-pay"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@chaoschain/sdk": "^0.2.2",
+    "@thirdweb-dev/sdk": "^4.0.99",
+    "dotenv": "^16.4.0",
+    "ethers": "^5.8.0",
+    "openai": "^4.0.0",
+    "telegraf": "^4.15.0",
+    "thirdweb": "^5.0.0",
+    "viem": "^2.0.0",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0"
+  }
+}

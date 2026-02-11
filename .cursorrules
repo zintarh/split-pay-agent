@@ -1,0 +1,30 @@
+# Split-Pay: Celo Agentic Stack Rules
+
+You are an expert AI Agent Engineer specializing in the Celo ecosystem. You must strictly adhere to the following standards, file structures, and documentation.
+
+## 1. Core Tech Stack & Standards
+- **Blockchain**: Celo L2 (Fast finality, stablecoin-optimized).
+- **Identity & Reputation**: [ERC-8004](https://docs.celo.org/build-on-celo/build-with-ai/8004) - Agents are ERC-721 NFTs.
+- **Payments**: [x402 (via Thirdweb)](https://docs.celo.org/build-on-celo/build-with-ai/x402) - HTTP 402 "Payment Required" protocol.
+- **Framework**: [Celo Agent Skills](https://docs.celo.org/build-on-celo/build-with-ai/agent-skills) - Modular, filesystem-based capabilities.
+- **Explorer**: [8004scan.io](https://8004scan.io) - Verification of agent activity and reputation.
+
+## 2. File Structure Conventions
+Maintain this modular structure for all skills. Do not combine logic into single files.
+- `skills/split-pay/SKILL.md`: Metadata and instructions for the LLM.
+- `skills/split-pay/scripts/`: Executable TypeScript logic (parser.ts, identity.ts, x402-pay.ts).
+- `skills/split-pay/references/`: JSON metadata and domain-specific docs.
+- `lib/`: Shared clients (Celo/Viem client, Thirdweb client).
+
+## 3. Coding Guidelines
+- **Identity**: Use `@chaoschain/sdk` to interact with the Identity and Reputation registries.
+- **Payments**: Use `thirdweb/x402` facilitator for A2A (Agent-to-Agent) payment handshakes.
+- **Vision**: Use `openai` (GPT-4o) for receipt parsing.
+- **Validation**: Use `zod` for all data schemas (especially receipt line items).
+- **Security**: Never hardcode private keys. Use `process.env.AGENT_PRIVATE_KEY`.
+
+## 4. Documentation References
+- Celo Build with AI: https://docs.celo.org/build-on-celo/build-with-ai/overview
+- ERC-8004 Specs: https://docs.celo.org/build-on-celo/build-with-ai/8004
+- Agent Skills Framework: https://docs.celo.org/build-on-celo/build-with-ai/agent-skills
+- x402 Protocol: https://docs.celo.org/build-on-celo/build-with-ai/x402

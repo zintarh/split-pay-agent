@@ -1,0 +1,10 @@
+{
+  "name": "split-pay",
+  "description": "Autonomous bill splitting and expense settlement agent. This agent is responsible for splitting bills and expenses between multiple parties and settling the payments.",
+  "endpoints": {
+    "a2a": "https://agent.split-pay.example/a2a", 
+    "wallet": "0x0000000000000000000000000000000000000000"
+  },
+  "supportedTrust": ["reputation"]
+}
+
